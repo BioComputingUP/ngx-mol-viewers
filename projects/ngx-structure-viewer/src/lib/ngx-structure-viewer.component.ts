@@ -22,6 +22,7 @@ import { SettingsService } from './services/settings.service';
 import { StructureService } from './services/structure.service';
 
 @Component({
+  standalone: true,
   // eslint-disable-next-line @angular-eslint/component-selector
   selector: 'ngx-structure-viewer',
   styleUrl: './ngx-structure-viewer.component.scss',
@@ -29,7 +30,7 @@ import { StructureService } from './services/structure.service';
     '<div [style.background-color]="background$ | async" #container></div>',
   // Handle dependencies
   imports: [CommonModule],
-  changeDetection: ChangeDetectionStrategy.Eager,
+  changeDetection: ChangeDetectionStrategy.Default,
   providers: [
     RepresentationService,
     // HighlightService,

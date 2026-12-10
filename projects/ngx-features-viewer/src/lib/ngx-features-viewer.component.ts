@@ -56,6 +56,7 @@ export class NgxFeaturesViewerTooltipDirective {
 }
 
 @Component({
+  standalone: true,
     // eslint-disable-next-line @angular-eslint/component-selector
     selector: 'ngx-features-viewer',
     imports: [

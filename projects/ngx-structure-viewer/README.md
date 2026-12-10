@@ -31,10 +31,13 @@ npm install ngx-structure-viewer
 
 ## Version compatibility
 
+Since 5.1.0, a single release supports every Angular version from 17 to 22.
+
 | Angular Version | @biocomputingup/ngx-structure-viewer |
-| --------------- | ------------------------------------ |
-| ^18.0.0         | ^1.0.0                               |
-| ^19.0.0         | ^2.0.0                               |
+| --- | --- |
+| ^17.0.0 – ^22.0.0 | ^5.1.0 |
+
+Older releases (0.x for Angular 17, 1.x–5.0.x for Angular 18–22) remain on npm but are no longer maintained.
 
 ## Usage
 

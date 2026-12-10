@@ -2,18 +2,13 @@ name: Publish to NPM
 
 on:
   workflow_dispatch: # Allows you to manually trigger the publish from the Actions tab
-  push:
-    branches:
-      - V0
-      - V1
-      - v2
+  release:
+    types: [published]
 
 jobs:
   publish:
     runs-on: ubuntu-latest
     environment: npm-publish
-    env:
-      ACTIONS_ALLOW_USE_UNSECURE_NODE_VERSION: true
     steps:
       - name: Checkout code
         uses: actions/checkout@v4

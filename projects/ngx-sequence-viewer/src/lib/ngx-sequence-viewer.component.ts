@@ -68,6 +68,7 @@ export interface Settings {
 }
 
 @Component({
+  standalone: true,
     // eslint-disable-next-line @angular-eslint/component-selector
     selector: 'ngx-sequence-viewer',
     templateUrl: './ngx-sequence-viewer.component.html',

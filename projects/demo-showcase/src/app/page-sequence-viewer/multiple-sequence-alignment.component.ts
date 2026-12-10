@@ -37,7 +37,7 @@ VKD-----`;
   selector: 'app-multiple-sequence-alignment',
   templateUrl: './multiple-sequence-alignment.component.html',
   styleUrl: './multiple-sequence-alignment.component.scss',
-  changeDetection: ChangeDetectionStrategy.Eager,
+  changeDetection: ChangeDetectionStrategy.Default,
   standalone: false,
 })
 export class MultipleSequenceAlignmentComponent {

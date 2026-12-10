@@ -1,0 +1,58 @@
+name: Angular compatibility
+
+# The libraries are built once with the oldest supported Angular (see package.json)
+# and must install and build in applications of every supported major.
+# Adding a new Angular major: add it to the matrix below, then to the
+# @angular/core and @angular/common peer ranges in projects/ngx-*/package.json.
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version-file: '.nvmrc'
+
+      - run: npm ci
+
+      - run: npm run build:libs
+
+      - name: Pack libraries
+        run: |
+          mkdir -p tarballs
+          for d in dist/ngx-*; do (cd "$d" && npm pack --pack-destination "$GITHUB_WORKSPACE/tarballs"); done
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: tarballs
+          path: tarballs/*.tgz
+
+  compat:
+    needs: build
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        angular: [17, 18, 19, 20, 21, 22]
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - uses: actions/download-artifact@v4
+        with:
+          name: tarballs
+          path: tarballs
+
+      - name: Install and build in a fresh Angular ${{ matrix.angular }} app
+        run: bin/compat-check.sh ${{ matrix.angular }} tarballs "$RUNNER_TEMP"

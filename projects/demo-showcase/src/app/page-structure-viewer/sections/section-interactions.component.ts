@@ -8,7 +8,7 @@ import { Component, ChangeDetectionStrategy } from '@angular/core';
   selector: 'app-section-interactions',
   templateUrl: './section-interactions.component.html',
   styleUrl: './section-interactions.component.scss',
-  changeDetection: ChangeDetectionStrategy.Eager,
+  changeDetection: ChangeDetectionStrategy.Default,
   standalone: false,
 })
 export class SectionInteractionsComponent {

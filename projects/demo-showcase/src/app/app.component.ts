@@ -9,6 +9,7 @@ import { PageHomeModule } from './page-home/page-home.module';
 import { VersionSelector } from './version-selector/version-selector.component';
 
 @Component({
+  standalone: true,
   selector: 'app-root',
   imports: [
     ThemeSelectorComponent,
@@ -24,7 +25,7 @@ import { VersionSelector } from './version-selector/version-selector.component';
     ThemeSelectorService,
   ],
   templateUrl: './app.component.html',
-  changeDetection: ChangeDetectionStrategy.Eager,
+  changeDetection: ChangeDetectionStrategy.Default,
   styleUrl: './app.component.scss',
 })
 export class AppComponent {
