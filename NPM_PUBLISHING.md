@@ -1,17 +1,16 @@
 # Publishing Packages to NPM
 
-To allow GitHub Actions to publish packages to NPM, you must set an `NPM_TOKEN` secret in the repository settings.
+The `Publish to NPM` workflow uses [npm trusted publishing](https://docs.npmjs.com/trusted-publishers) (OIDC), so it needs no npm token or secret.
 
-## Setting up the NPM Token
-1. Go to your NPM account, click on your profile picture, and select **Access Tokens**.
-2. Click **Generate New Token** and select **Granular Access Token**.
-3. Fill in the token details (Name, Expiration) and under **Packages and scopes**, select the packages (or the entire `@biocomputingup` scope) and grant **Read and write** access.
-4. Generate the token and copy it.
-5. In this GitHub repository, go to **Settings > Environments** and click **New environment**. Name it `npm-publish`.
-6. Under **Environment protection rules**, check **Required reviewers** and add yourself (or other trusted maintainers). This ensures the workflow pauses and waits for your explicit approval before it can access the token.
-7. Scroll down to **Environment secrets**, click **Add secret**, name it `NPM_TOKEN`, and paste your token.
+## Setup
+1. In this GitHub repository, go to **Settings > Environments** and create an environment named `npm-publish`. Under **Environment protection rules**, check **Required reviewers** and add trusted maintainers, so every publish waits for approval.
+2. On npmjs.com, open **Settings > Trusted Publisher** for each of `@biocomputingup/ngx-structure-viewer`, `@biocomputingup/ngx-sequence-viewer` and `@biocomputingup/ngx-features-viewer`, choose **GitHub Actions**, and enter:
+   - organization: `BioComputingUP`
+   - repository: `ngx-mol-viewers`
+   - workflow filename: `publish.yml`
+   - environment: `npm-publish`
 
-The `Publish to NPM` workflow will now be able to authenticate and publish the packages.
+The workflow needs the `id-token: write` permission and npm 11.5.1 or later; it sets up both. npm adds provenance automatically and checks that each package's `repository` field points to this repository, so keep the `repository` entries in `projects/ngx-*/package.json` up to date.
 
 ## Release flow
 

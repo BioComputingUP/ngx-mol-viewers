@@ -2,6 +2,11 @@
   "name": "@biocomputingup/ngx-features-viewer",
   "version": "5.1.0",
   "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/BioComputingUP/ngx-mol-viewers.git",
+    "directory": "projects/ngx-features-viewer"
+  },
   "private": false,
   "author": {
     "name": "Damiano Clementel",
