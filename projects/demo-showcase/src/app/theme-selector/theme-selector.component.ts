@@ -3,12 +3,13 @@ import { CommonModule } from '@angular/common';
 import { Component, ChangeDetectionStrategy } from '@angular/core';
 
 @Component({
+  standalone: true,
   selector: 'app-theme-selector',
   // Define dependencies
   imports: [CommonModule],
   // Define styles
   templateUrl: './theme-selector.component.html',
-  changeDetection: ChangeDetectionStrategy.Eager,
+  changeDetection: ChangeDetectionStrategy.Default,
   styleUrl: './theme-selector.component.scss',
 })
 export class ThemeSelectorComponent {

@@ -4,7 +4,7 @@ import { Component, ChangeDetectionStrategy } from '@angular/core';
   selector: 'app-page-sequence-viewer',
   templateUrl: './page-sequence-viewer.component.html',
   styleUrl: './page-sequence-viewer.component.scss',
-  changeDetection: ChangeDetectionStrategy.Eager,
+  changeDetection: ChangeDetectionStrategy.Default,
   standalone: false,
 })
 export class PageSequenceViewerComponent {}

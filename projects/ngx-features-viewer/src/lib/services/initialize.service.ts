@@ -66,7 +66,7 @@ export class InitializeService implements OnDestroy {
 
   public focusMousedown!: (
     this: SVGGElement,
-    event: unknown,
+    event: MouseEvent,
     d: undefined
   ) => void;
 

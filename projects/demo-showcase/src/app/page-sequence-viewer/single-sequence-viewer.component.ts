@@ -7,7 +7,7 @@ import { Component, ChangeDetectionStrategy } from '@angular/core';
   selector: 'app-single-sequence-viewer',
   templateUrl: './single-sequence-viewer.component.html',
   styleUrl: './single-sequence-viewer.component.scss',
-  changeDetection: ChangeDetectionStrategy.Eager,
+  changeDetection: ChangeDetectionStrategy.Default,
   standalone: false,
 })
 export class SingleSequenceViewerComponent {

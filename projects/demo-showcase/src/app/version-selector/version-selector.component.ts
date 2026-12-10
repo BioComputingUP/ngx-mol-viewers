@@ -20,9 +20,10 @@ type LibVersionInfo = {
   url: string;
 };
 @Component({
+  standalone: true,
   selector: 'version-selector',
   imports: [],
-  changeDetection: ChangeDetectionStrategy.Eager,
+  changeDetection: ChangeDetectionStrategy.Default,
   templateUrl: './version-selector.component.html',
 })
 export class VersionSelector implements OnInit {
