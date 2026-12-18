@@ -17,6 +17,8 @@ export class SectionInteractionsComponent {
     'backbone-color': '#6ea8fe40',
     'interaction-color': '#ff0000ff',
     'interaction-size': 0.5,
+    'show-water': false,
+    'prefer_label_asym_id': false,
   };
 
   readonly source: Source = {

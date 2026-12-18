@@ -25,6 +25,8 @@ export class SectionHighlightsComponent {
       'backbone-color': '#6ea8fecc',
       'interaction-color': '#ff0000ff',
       'interaction-size': 1,
+      'show-water': false,
+      'prefer_label_asym_id': false,
     };
 
     this.source = {
