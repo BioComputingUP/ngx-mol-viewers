@@ -1,5 +1,11 @@
 # @biocomputingup/ngx-structure-viewer
 
+## 5.2.0
+
+### Patch Changes
+
+- 59a2d71: Remove an import of `getLocusFromSet` from `representation.service`, which does not export it, so the library type-checks cleanly.
+
 ## 5.1.0
 
 ### Minor Changes

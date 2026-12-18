@@ -8,6 +8,7 @@ import {
   Sequence,
   Settings,
   Trace,
+  Traces,
 } from '@ngx-features-viewer';
 import {
   BehaviorSubject,
@@ -19,7 +20,6 @@ import {
   tap,
 } from 'rxjs';
 import { ThemeSelectorService } from '../theme-selector/theme-selector.service';
-import { Traces } from '../../../../ngx-features-viewer/src/lib/trace';
 
 // >sp|P04637|P53_HUMAN Cellular tumor antigen p53 OS=Homo sapiens OX=9606 GN=TP53 PE=1 SV=4
 const P04637 =
