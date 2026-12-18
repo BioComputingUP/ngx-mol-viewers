@@ -2,21 +2,15 @@ import { ElementRef, Injectable, OnDestroy } from '@angular/core';
 import * as d3 from 'd3';
 import {
   BehaviorSubject,
-  combineLatest,
-  map,
-  Observable,
   ReplaySubject,
-  shareReplay,
   Subscription,
+  combineLatest,
   tap,
 } from 'rxjs';
 import { v4 as UUID } from 'uuid';
 import { Feature } from '../features/feature';
 import { Range } from '../features/locus';
-import {
-  NgxFeaturesViewerLabelDirective,
-  NgxFeaturesViewerTooltipDirective,
-} from '../ngx-features-viewer.component';
+import { NgxFeaturesViewerTooltipDirective } from '../ngx-features-viewer.component';
 import { Sequence } from '../sequence';
 import { ContentSettings, Settings } from '../settings';
 import { Trace } from '../trace';
@@ -114,7 +108,7 @@ export class InitializeService implements OnDestroy {
     'content-size': 0,
     'line-height': 0,
     /** When True, locuses are ordered to ensure nested locuses are rendered in order preventing one from covering the other */
-    'sort-nested-locuses': false
+    'sort-nested-locuses': false,
   });
 
   private settingsSubscription: Subscription;
@@ -279,10 +273,15 @@ export class InitializeService implements OnDestroy {
       .call(this.zoom)
       .on('dblclick.zoom', () => this.zoom.scaleTo(this.focus, 1));
 
-    // Prevent page scroll when reaching zoom limits
+    // Prevent page scroll while zooming, but let the page scroll once fully zoomed out
+    // and scrolling down (d3-zoom still blocks it until the current wheel gesture ends).
+    // Ctrl+wheel (trackpad pinch) is always prevented to avoid browser page zoom.
     // https://github.com/d3/d3-zoom/issues/158
-    this.focus.call(this.zoom).on('wheel', (event: WheelEvent) => {
-      event.preventDefault();
+    this.focus.on('wheel', (event: WheelEvent) => {
+      const k = d3.zoomTransform(this.focus.node()!).k;
+      const [minK] = this.zoom.scaleExtent();
+      const zoomOutAtMin = event.deltaY > 0 && k <= minK && !event.ctrlKey;
+      if (!zoomOutAtMin) event.preventDefault();
     });
     // Save the mousedown.zoom event listener
     this.focusMousedown = this.focus.on('mousedown.zoom')!;
