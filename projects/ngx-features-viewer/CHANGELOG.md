@@ -1,5 +1,11 @@
 # @biocomputingup/ngx-features-viewer
 
+## 5.2.0
+
+### Minor Changes
+
+- b7f6588: Export all public types from the package root, so consumers no longer need deep imports (which fail under `moduleResolution: "bundler"`). Newly exported: `Traces`, `Domain`, `ContentSettings`, `FeatureType`, `BaseFeature`, `Range`, `DSSPCode`, `DSSPShapes`. Replace any `@biocomputingup/ngx-features-viewer/lib/...` imports with imports from `@biocomputingup/ngx-features-viewer`.
+
 ## 5.1.0
 
 ### Minor Changes

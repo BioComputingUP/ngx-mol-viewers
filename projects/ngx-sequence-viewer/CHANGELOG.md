@@ -1,5 +1,9 @@
 # @biocomputingup/ngx-sequence-viewer
 
+## 5.2.0
+
+No changes. The version moves with the other `@biocomputingup` viewers, which are released together.
+
 ## 5.1.0
 
 ### Minor Changes
